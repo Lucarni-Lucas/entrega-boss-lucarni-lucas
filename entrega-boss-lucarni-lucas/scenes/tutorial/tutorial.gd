@@ -38,6 +38,10 @@ const _TITULO_ENERGIA := "¡Ojo, que cansa!"
 const _DETALLE_ENERGIA := "Esa barrita de arriba es tu energía, se carga mientras estás en el aire"
 const _TITULO_MARCA := "Llenala hasta la marca"
 const _DETALLE_MARCA := "Así tu Ground Pound pega con todo"
+const _TITULO_COMBO := "¿Viste ese contador de combo?"
+const _DETALLE_COMBO := "Sube con cada acción en el aire y se corta al tocar el suelo"
+const _TITULO_BUEN_COMBO := "¡Intentá conseguir un buen combo!"
+const _DETALLE_BUEN_COMBO := "Saltá justo cuando impacta tu Ground Pound y el combo sigue"
 const _PRESENTACION_CADENA := "Ahora, intentemos algo más difícil"
 const _DETALLE_PRESENTACION_CADENA := "Hacé todo seguido sin tocar el suelo"
 const _TITULO_REINTENTO := "UNA CADENA MÁS"
@@ -271,7 +275,7 @@ func _completar_verbo() -> void:
 		_mostrar_hud()
 		hud.resaltar_energia(true)
 		_boomie.festejar()
-		_dialogo(_TITULO_ENERGIA, _DETALLE_ENERGIA, _pedir_marca.bind(despues))
+		_dialogo(_TITULO_ENERGIA, _DETALLE_ENERGIA, _pedir_marca.bind(_explicar_combo.bind(despues)))
 	else:
 		_celebrar(_FESTEJOS.pick_random(), "", params.duracion_bien, despues)
 
@@ -293,6 +297,17 @@ func _on_jugador_fuerza_gp_recuperada() -> void:
 func _terminar_energia(despues: Callable) -> void:
 	hud.resaltar_energia(false)
 	despues.call()
+
+
+func _explicar_combo(despues: Callable) -> void:
+	hud.mostrar_combo_de_ejemplo(1)
+	hud.resaltar_combo(true)
+	_dialogo(_TITULO_COMBO, _DETALLE_COMBO, _pedir_buen_combo.bind(despues))
+
+
+func _pedir_buen_combo(despues: Callable) -> void:
+	hud.ocultar_combo()
+	_dialogo(_TITULO_BUEN_COMBO, _DETALLE_BUEN_COMBO, despues)
 
 
 func _mostrar_hud() -> void:

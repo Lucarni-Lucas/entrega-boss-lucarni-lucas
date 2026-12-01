@@ -128,8 +128,12 @@ class_name PlayerParams
 @export var anim_rebote_escala := Vector2(0.7, 1.4)
 @export_range(0, 0.5, 0.01, "suffix:s") var anim_rebote_ida: float = 0.07
 @export_range(0, 0.5, 0.01, "suffix:s") var anim_rebote_vuelta: float = 0.27
+@export_subgroup("Empuje")
+@export_range(0, 2000, 10, "suffix:px/s") var boomerang_empuje: float = 400.0
+@export_range(0, 200, 5, "suffix:px") var boomerang_radio_empuje: float = 35.0
 @export_subgroup("Filo")
 @export var boomerang_dano: int = 0
+@export_range(0, 2000, 10, "suffix:px/s") var boomerang_filo_empuje: float = 400.0
 @export_range(0, 200, 5, "suffix:px") var boomerang_radio_dano: float = 35.0
 @export_subgroup("Salpicadura")
 @export var boomerang_salpicadura_bolitas: int = 0

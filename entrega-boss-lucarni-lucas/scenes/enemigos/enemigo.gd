@@ -132,7 +132,11 @@ func _terminar_muerte() -> void:
 
 func _on_golpeado(hitbox: Hitbox) -> void:
 	var direccion := _direccion_desde(hitbox.global_position)
+	if hitbox.direccion_empuje != Vector2.ZERO:
+		direccion = _sin_ir_en_contra(direccion, hitbox.direccion_empuje.normalized())
 	_empuje += direccion * hitbox.empuje * params.factor_empuje
+	if hitbox.dano <= 0:
+		return
 	golpeado.emit(global_position + Vector2(0, -z - params.alto * 0.5) - direccion * 10.0, hitbox.origen)
 	_destellar()
 	recibir_dano(hitbox.dano, hitbox.origen)
@@ -206,6 +210,16 @@ func _quitar_lentitud() -> void:
 	_reloj_lento = 0.0
 	_proximo_fin = INF
 	_aplicar_lentitud()
+
+
+func _sin_ir_en_contra(direccion: Vector2, hacia: Vector2) -> Vector2:
+	var avance := direccion.dot(hacia)
+	if avance >= 0.0:
+		return direccion
+	var costado := direccion - hacia * avance
+	if costado.length() < 0.5:
+		return hacia
+	return costado.normalized()
 
 
 func _direccion_desde(desde: Vector2) -> Vector2:

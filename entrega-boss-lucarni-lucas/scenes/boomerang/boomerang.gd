@@ -89,7 +89,8 @@ func lanzar(duenio: Player, direccion: Vector2) -> void:
 	_sprite.scale = Vector2.ONE * _escala
 	_forma_detector.scale = Vector2.ONE * _escala
 	_shadow.agrandar(_escala)
-	_poligono_hitbox.polygon = Formas.elipse(params.boomerang_radio_dano * _escala, params.anim_perspectiva)
+	var radio := params.boomerang_radio_dano if _afilado() else params.boomerang_radio_empuje
+	_poligono_hitbox.polygon = Formas.elipse(radio * _escala, params.anim_perspectiva)
 	_angulo = 0.0
 	en_vuelo = true
 	visible = true
@@ -98,12 +99,11 @@ func lanzar(duenio: Player, direccion: Vector2) -> void:
 	modulate.a = 1.0
 	process_mode = Node.PROCESS_MODE_INHERIT
 	set_physics_process(true)
+	_hitbox.dano = _duenio.dano_de(params.boomerang_dano)
+	_hitbox.z_min = z
+	_hitbox.z_max = z + _alto()
+	_hitbox.activar()
 	_cambiar_fase(Fase.IDA)
-	if params.boomerang_dano > 0:
-		_hitbox.dano = _duenio.dano_de(params.boomerang_dano)
-		_hitbox.z_min = z
-		_hitbox.z_max = z + _alto()
-		_hitbox.activar()
 
 
 func _avanzar(delta: float) -> void:
@@ -129,6 +129,14 @@ func _volver(delta: float) -> void:
 		guardar()
 
 
+func _afilado() -> bool:
+	return params.boomerang_dano > 0
+
+
+func _empuje_de_ida() -> float:
+	return params.boomerang_filo_empuje if _afilado() else params.boomerang_empuje
+
+
 func _alto() -> float:
 	return params.boomerang_alto * _escala
 
@@ -144,6 +152,10 @@ func _cambiar_fase(nueva: Fase) -> void:
 	_fase = nueva
 	_chispas.emitting = nueva == Fase.FLOTANDO
 	_hitbox.continua = nueva == Fase.FLOTANDO
+	_hitbox.empuje = _empuje_de_ida() if nueva == Fase.IDA else 0.0
+	_hitbox.direccion_empuje = _direccion if nueva == Fase.IDA else Vector2.ZERO
+	if nueva != Fase.IDA and _hitbox.dano <= 0:
+		_hitbox.desactivar()
 
 
 func _ubicar_destello(destello: Sprite2D, angulo: float) -> void:

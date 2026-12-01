@@ -12,6 +12,7 @@ enum Origen { NINGUNO, SLASH, GROUND_POUND, PROYECTIL }
 @export_range(0.05, 2, 0.05, "suffix:s") var intervalo := 0.4
 @export var por_objetivo := false
 @export var empuje := 0.0
+@export var direccion_empuje := Vector2.ZERO
 @export var origen: Origen = Origen.NINGUNO
 
 var _tiempo := 0.0
