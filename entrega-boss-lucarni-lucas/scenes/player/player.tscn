@@ -25,6 +25,7 @@
 [ext_resource type="PackedScene" uid="uid://0jq0cs5vo35g" path="res://scenes/impacto_gp/impacto_gp.tscn" id="23_impacto"]
 [ext_resource type="PackedScene" path="res://scenes/boomerang/electricidad.tscn" id="24_electricidad"]
 [ext_resource type="Script" path="res://scenes/player/vibracion.gd" id="25_vibracion"]
+[ext_resource type="PackedScene" path="res://scenes/player/impacto_elastico.tscn" id="26_impacto_elastico"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xrivr"]
 radius = 1.0
@@ -191,6 +192,8 @@ shape = SubResource("CircleShape2D_13qdw")
 
 [node name="Vibracion" type="Node" parent="."]
 script = ExtResource("25_vibracion")
+
+[node name="ImpactoElastico" parent="." instance=ExtResource("26_impacto_elastico")]
 
 [connection signal="aterrizo" from="." to="." method="_on_aterrizo"]
 [connection signal="fuerza_gp_recuperada" from="." to="." method="_on_fuerza_gp_recuperada"]

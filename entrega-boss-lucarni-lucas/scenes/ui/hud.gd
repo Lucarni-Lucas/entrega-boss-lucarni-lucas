@@ -14,6 +14,7 @@ var _blindaje := 0
 @onready var _numero: Label = $Numero/Texto
 @onready var _plata: Control = $Plata
 @onready var _texto_plata: Label = $Plata/Fila/Texto
+@onready var _combo := $Combo
 
 
 func _ready() -> void:
@@ -65,3 +66,15 @@ func _on_plata_cambio(cantidad: int) -> void:
 
 func resaltar_energia(resaltar: bool) -> void:
 	_vida.resaltar_energia = resaltar
+
+
+func mostrar_combo_de_ejemplo(valor: int) -> void:
+	_combo.mostrar_ejemplo(valor)
+
+
+func resaltar_combo(resaltar: bool) -> void:
+	_combo.resaltar(resaltar)
+
+
+func ocultar_combo() -> void:
+	_combo.reiniciar()

@@ -15,6 +15,8 @@ extends Control
 @export_range(0, 2, 0.05, "suffix:s") var duracion_salida := 0.5
 @export_range(0, 0.2, 0.005) var titileo := 0.04
 @export_range(0, 40, 0.5, "suffix:Hz") var titileo_velocidad := 6.0
+@export_range(0.1, 5, 0.1, "suffix:Hz") var frecuencia_resaltado := 1.5
+@export_range(0, 1, 0.05) var escala_resaltado := 0.2
 
 var combo := 0
 var nivel := -1
@@ -26,6 +28,8 @@ var _tween_numero: Tween
 var _tween_giro: Tween
 var _tween_llama: Tween
 var _tween_caja: Tween
+var _resaltado := false
+var _tiempo_resaltado := 0.0
 
 @onready var _llama: TextureRect = $Llama
 @onready var _numero: Label = $Numero
@@ -56,6 +60,26 @@ func _process(delta: float) -> void:
 	_tiempo += delta
 	var onda := sin(_tiempo * TAU * titileo_velocidad) * titileo
 	_llama.scale = Vector2(1.0 - onda * 0.5, 1.0 + onda) * _escala_llama * _golpe_llama
+	if _resaltado:
+		_tiempo_resaltado += delta
+		var pulso := 0.5 - 0.5 * cos(_tiempo_resaltado * TAU * frecuencia_resaltado)
+		scale = Vector2.ONE * (1.0 + escala_resaltado * pulso)
+
+
+func mostrar_ejemplo(valor: int) -> void:
+	reiniciar()
+	combo = valor
+	_numero.text = "x%d" % valor
+	_cambiar_nivel(_nivel_de(valor), false)
+	visible = true
+	modulate.a = 1.0
+	scale = Vector2.ONE
+
+
+func resaltar(activo: bool) -> void:
+	_resaltado = activo
+	_tiempo_resaltado = 0.0
+	scale = Vector2.ONE
 
 
 func _on_combo_subio(valor: int) -> void:
@@ -133,6 +157,8 @@ func _terminar() -> void:
 func reiniciar() -> void:
 	combo = 0
 	nivel = -1
+	_resaltado = false
+	scale = Vector2.ONE
 	for tween in [_tween_caja, _tween_numero, _tween_giro, _tween_llama]:
 		if tween:
 			tween.kill()
